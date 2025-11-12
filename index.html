@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Reaksjonsspill</title>
+    <style>
+        body {
+            padding: 0;
+            margin: 0;
+        }
+        .square {
+            width : 1920px;
+            height: 1080px;
+            background-color: skyblue;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+<button onclick="start()">Start</button>
+<div class="square" style="width: 100%; height:700px;" id="square" onclick="pressed()"></div>
+
+<script>
+    const square = document.getElementById('square');
+    let started = false;
+    let time = 0;
+
+    function start() {
+        started = false;
+        setTimeout(change, (Math.random() * 2 + 1) * 1000);
+    }
+
+    function pressed() {
+        console.log('click')
+        if (started === true) {
+            square.style.backgroundColor = "green";
+            started = false;
+            alert("You pressed the button in "+time+" seconds.")
+            } else {
+            alert("You pressed too early!")
+        }
+        started = false;
+        square.style.backgroundColor = "skyblue";
+    }
+    function change() {
+        time = 0;
+        square.style.backgroundColor = "red";
+        console.log("skibid");
+        started = true;
+        const interval = setInterval(() => {
+            if (started === false) {
+                clearInterval(interval);
+            }
+            time += 0.01
+            console.log("time", time)
+        }, 10);
+    }
+</script>
+
+</body>
+</html>
